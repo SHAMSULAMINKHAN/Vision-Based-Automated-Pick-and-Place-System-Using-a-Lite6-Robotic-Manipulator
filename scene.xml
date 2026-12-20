@@ -1,0 +1,207 @@
+
+<mujoco model="Dobot_MuJoCo_with_UFactory_Lite6">
+
+    <compiler angle="radian"
+              autolimits="true"/>
+    <equality>
+        <weld name="vacuum_weld"
+            body1="gripper_body"
+            body2="cube"
+            active="false"/>
+    </equality>
+
+    <option timestep="0.002"
+            gravity="0 0 -9.81"
+            integrator="implicitfast"/>
+
+    <!-- Include original UFactory Lite6 model -->
+    <include file="/home/kashar/mujocoproject/Dobot/mujoco_menagerie/ufactory_lite6/lite6_gripper_narrow.xml"/>
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6"
+                   ambient="0.3 0.3 0.3"
+                   specular="0 0 0"/>
+
+        <rgba haze="0.15 0.25 0.35 1"/>
+
+        <global offwidth="1280"
+                offheight="720"
+                azimuth="120"
+                elevation="-20"/>
+    </visual>
+
+    <asset>
+        <texture type="skybox"
+                 builtin="gradient"
+                 rgb1="0.3 0.5 0.7"
+                 rgb2="0 0 0"
+                 width="512"
+                 height="3072"/>
+
+        <texture type="2d"
+                 name="groundplane"
+                 builtin="checker"
+                 mark="edge"
+                 rgb1="0.2 0.3 0.4"
+                 rgb2="0.1 0.2 0.3"
+                 markrgb="0.8 0.8 0.8"
+                 width="300"
+                 height="300"/>
+
+        <material name="groundplane"
+                  texture="groundplane"
+                  texuniform="true"
+                  texrepeat="5 5"
+                  reflectance="0.2"/>
+    </asset>
+
+    <worldbody>
+
+        <light pos="0 0 2.5"
+               dir="0 0 -1"
+               directional="true"/>
+
+        <!-- Floor -->
+        <geom name="floor"
+              type="plane"
+              pos="0 0 0"
+              size="5 5 0.1"
+              material="groundplane"
+              friction="1 0.005 0.0001"/>
+
+        <!-- Table top -->
+        <geom name="table_top"
+              type="box"
+              pos="0 0 0.74"
+              size="0.6 0.4 0.04"
+              rgba="0.35 0.38 0.42 1"
+              friction="1 0.005 0.0001"/>
+
+        <!-- Table legs -->
+        <geom name="table_leg_1"
+              type="box"
+              pos="-0.54 -0.34 0.35"
+              size="0.04 0.04 0.35"
+              rgba="0.2 0.22 0.25 1"/>
+
+        <geom name="table_leg_2"
+              type="box"
+              pos="0.54 -0.34 0.35"
+              size="0.04 0.04 0.35"
+              rgba="0.2 0.22 0.25 1"/>
+
+        <geom name="table_leg_3"
+              type="box"
+              pos="-0.54 0.34 0.35"
+              size="0.04 0.04 0.35"
+              rgba="0.2 0.22 0.25 1"/>
+
+        <geom name="table_leg_4"
+              type="box"
+              pos="0.54 0.34 0.35"
+              size="0.04 0.04 0.35"
+              rgba="0.2 0.22 0.25 1"/>
+        
+        <!--Camera-->
+        <camera name="overhead_camera"
+                pos="0 0 2.0"
+                xyaxes="1 0 0 0 1 0"
+                fovy="60"/>
+
+
+        <!-- Objects on the table -->
+
+        <!-- 1. Cube -->
+        <body name="cube" pos="-0.29 0.0 0.83">
+            <freejoint/>
+            <geom name="cube_geom"
+                type="box"
+                size="0.04 0.04 0.05"
+                rgba="1 0.1 0.1 1"
+                mass="0.15"
+                friction="1 0.005 0.0001"/>
+        </body>
+        <!-- cubecolor position
+        <body name="cubecolor" pos="0.30 0.02 0.83">
+            <freejoint/>
+            <geom name="cubecolor_geom" 
+                type="box"
+                size="0.05 0.05 0.001"
+                rgba="0 0 1 1"
+                mass="0.15"
+                friction="1 0.005 0.0001"
+                />
+        </body>-->
+        <!-- Bucket 1 -->
+        <body name="bucket1">
+        <geom name="bottom1" type="box" pos="0.30 0.000 0.78" size="0.07 0.05 0.001" rgba="0.3 0.8 1 0.25"/>
+        <geom name="front1" type="box" pos="0.30 -0.05 0.83" size="0.07 0.001 0.05" rgba="0.3 0.8 1 0.25"/>
+        <geom name="back1" type="box" pos="0.30 0.05 0.83" size="0.07 0.001 0.05" rgba="0.3 0.8 1 0.25"/>
+        <geom name="left1" type="box" pos="0.23 0.00 0.83" size="0.001 0.05 0.05" rgba="0.3 0.8 1 0.25"/>
+        <geom name="right1" type="box" pos="0.37 0.00 0.83" size="0.001 0.05 0.05" rgba="0.3 0.8 1 0.25"/>
+        </body>
+
+        <!-- Bucket 2 -->
+        <body name="bucket2">
+        <geom name="bottom2" type="box" pos="0.30 0.11 0.78" size="0.07 0.05 0.001" rgba="0.3 0.8 1 0.25"/>
+        <geom name="front2" type="box" pos="0.30 0.06 0.83" size="0.07 0.001 0.05" rgba="0.3 0.8 1 0.25"/>
+        <geom name="back2" type="box" pos="0.30 0.16 0.83" size="0.07 0.001 0.05" rgba="0.3 0.8 1 0.25"/>
+        <geom name="left2" type="box" pos="0.23 0.11 0.83" size="0.001 0.05 0.05" rgba="0.3 0.8 1 0.25"/>
+        <geom name="right2" type="box" pos="0.37 0.11 0.83" size="0.001 0.05 0.05" rgba="0.3 0.8 1 0.25"/>
+        </body>
+
+        <!-- Bucket 3 -->
+        <body name="bucket3">
+        <geom name="bottom3" type="box" pos="0.30 0.22 0.78" size="0.07 0.05 0.001" rgba="0.3 0.8 1 0.25"/>
+        <geom name="front3" type="box" pos="0.30 0.17 0.83" size="0.07 0.001 0.05" rgba="0.3 0.8 1 0.25"/>
+        <geom name="back3" type="box" pos="0.30 0.27 0.83" size="0.07 0.001 0.05" rgba="0.3 0.8 1 0.25"/>
+        <geom name="left3" type="box" pos="0.23 0.22 0.83" size="0.001 0.05 0.05" rgba="0.3 0.8 1 0.25"/>
+        <geom name="right3" type="box" pos="0.37 0.22 0.83" size="0.001 0.05 0.05" rgba="0.3 0.8 1 0.25"/>
+        </body>
+
+        <!-- Bucket 4 -->
+        <body name="bucket4">
+        <geom name="bottom4" type="box" pos="0.30 0.33 0.78" size="0.07 0.05 0.001" rgba="0.3 0.8 1 0.25"/>
+        <geom name="front4" type="box" pos="0.30 0.28 0.83" size="0.07 0.001 0.05" rgba="0.3 0.8 1 0.25"/>
+        <geom name="back4" type="box" pos="0.30 0.38 0.83" size="0.07 0.001 0.05" rgba="0.3 0.8 1 0.25"/>
+        <geom name="left4" type="box" pos="0.23 0.33 0.83" size="0.001 0.05 0.05" rgba="0.3 0.8 1 0.25"/>
+        <geom name="right4" type="box" pos="0.37 0.33 0.83" size="0.001 0.05 0.05" rgba="0.3 0.8 1 0.25"/>
+        </body>
+        
+        <!-- 2. Sphere -->
+        <body name="sphere" pos="-0.10 0.0 0.83">
+            <freejoint/>
+            <geom name="sphere_geom"
+                type="sphere"
+                size="0.04"
+                rgba="0.1 0.3 1 1"
+                mass="0.15"
+                friction="1 0.005 0.0001"/>
+        </body>
+
+        <!-- 3. Cylinder -->
+        <body name="cylinder" pos="-0.20 0.0 0.82">
+            <freejoint/>
+            <geom name="cylinder_geom"
+                type="cylinder"
+                size="0.04 0.05"
+                rgba="0.1 0.9 0.2 1"
+                mass="0.15"
+                friction="1 0.005 0.0001"/>
+        </body>
+
+        <!-- 5. Rectangular block -->
+        <body name="rectangle" pos="-0.20 0.15 0.83">
+            <freejoint/>
+            <geom name="rectangle_geom"
+                type="box"
+                size="0.07 0.035 0.05"
+                rgba="0.8 0.2 0.8 1"
+                mass="0.2"
+                friction="1 0.005 0.0001"/>
+        </body>
+
+
+    </worldbody>
+
+</mujoco>

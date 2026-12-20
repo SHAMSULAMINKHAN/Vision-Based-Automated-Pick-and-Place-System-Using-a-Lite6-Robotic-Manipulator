@@ -1,0 +1,5 @@
+session_id,timestamp,object_color,object_shape,camera_x,camera_y,actual_x,actual_y,position_error,destination_x,destination_y,contact_detected,pick_success,placement_success,correct_bucket,collision_detected,ik_total_calls,ik_successful_calls,ik_failed_calls,ik_total_iterations,ik_average_iterations,final_status,error
+20261220_215507,2026-12-20T21:55:17.955101,green,cylinder,-0.21169590950012207,0.0023391812574118376,-0.20000208257911647,-3.852001312134054e-06,0.011926248065084084,0.3,0.0,True,True,True,True,False,15,15,0,145,9.67,SUCCESS,
+20261220_215507,2026-12-20T21:56:03.993135,red,cube,-0.3052631616592407,0.0023391812574118376,-0.29000000000501425,1.0201869113194851e-11,0.015441368870354346,0.3,0.11,True,True,True,True,False,15,15,0,120,8.0,SUCCESS,
+20261220_215507,2026-12-20T21:56:54.271782,blue,sphere,-0.10409357398748398,0.0023391812574118376,-0.1,0.0,0.004714776447089751,0.3,0.22,True,True,True,True,False,16,16,0,111,6.94,SUCCESS,
+20261220_215507,2026-12-20T21:57:41.767224,purple,rectangle,-0.21169590950012207,0.16140350699424744,-0.1999999997597032,0.1499999999211563,0.01633506284720277,0.3,0.33,True,True,True,True,False,16,16,0,159,9.94,SUCCESS,
